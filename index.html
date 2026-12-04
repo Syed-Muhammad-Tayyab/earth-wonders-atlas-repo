@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Wonders Atlas</title>
+<meta name="description" content="142 photographs of Earth's mountains, lakes, forests, deserts, oceans, wonders and wildlife in one animated journey. Developed by Syed Muhammad Tayyab.">
+<meta name="author" content="Syed Muhammad Tayyab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- PRELOADER: logo line drawing -->
+<div id="loader" aria-hidden="true">
+  <svg class="ld-logo" viewBox="0 0 120 120">
+    <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f6d"/><stop offset=".5" stop-color="#ffc371"/><stop offset="1" stop-color="#00c9a7"/></linearGradient></defs>
+    <circle class="draw" cx="60" cy="60" r="50"/>
+    <path class="draw" d="M14 52 Q40 40 60 54 T106 50"/>
+    <path class="draw" d="M18 78 Q44 64 64 78 T104 72"/>
+    <path class="draw" d="M60 10 Q36 60 60 110"/>
+    <path class="draw" d="M60 10 Q84 60 60 110"/>
+  </svg>
+  <div class="ld-word"><span>E</span><span>A</span><span>R</span><span>T</span><span>H</span></div>
+  <div class="ld-bar"><i></i></div>
+  <div class="ld-pct">0%</div>
+</div>
+
+<div id="progress"></div>
+<div id="cursor"></div><div id="cursor-dot"></div>
+
+<!-- HEADER -->
+<header id="top">
+  <div class="dev-strip">Developed by <b>Syed Muhammad Tayyab</b> · 142 photographs from Unsplash</div>
+  <nav class="nav">
+    <a class="brand" href="#hero" data-go>
+      <svg viewBox="0 0 40 40" class="brand-mark"><circle cx="20" cy="20" r="17"/><path d="M5 18 Q14 13 20 19 T35 17"/><path d="M7 27 Q16 22 22 27 T34 25"/></svg>
+      <span>Earth<em>Wonders</em></span>
+    </a>
+    <div class="links scroll">
+      <a href="#pakistan" data-go>Pakistan</a>
+      <a href="#alps" data-go>Alps</a>
+      <a href="#usa" data-go>USA</a>
+      <a href="#forest" data-go>Forests</a>
+      <a href="#sahara" data-go>Sahara</a>
+      <a href="#ocean" data-go>Oceans</a>
+      <a href="#wonders" data-go>7 Wonders</a>
+      <a href="#lakes" data-go>Lakes</a>
+      <a href="#animals" data-go>Animals</a>
+      <a href="#collection" data-go>All 142</a>
+    </div>
+    <div class="nav-tools">
+      <div class="search">
+        <input id="q" type="search" placeholder="Search 142 photos…" autocomplete="off" aria-label="Search photos">
+        <div id="results" role="listbox"></div>
+      </div>
+      <button id="favBtn" class="icon-btn" aria-label="Open favourites">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 18.8 5 21 8.3 19.5 11.8 17.5 16.4 12 21 12 21z"/></svg>
+        <b id="favCount">0</b>
+      </button>
+      <button id="surprise" class="pill-btn">Surprise me</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="flare"></div>
+  <canvas id="globe" aria-label="Interactive 3D particle globe — drag to spin"></canvas>
+  <div class="hero-copy">
+    <p class="kicker">A scrolling atlas of our living planet</p>
+    <h1 data-split>Explore the wonders of Earth</h1>
+    <p class="lead">142 photographs, ten chapters: the Karakoram and Hunza, the Swiss Alps, American canyons, misty forests and the Amazon, the Sahara, a dive through the oceans, the New Seven Wonders, mirror lakes and the animals we share the planet with.</p>
+    <div class="cta">
+      <a href="#pakistan" data-go class="btn grad">Start the journey</a>
+      <a href="#collection" data-go class="btn ghost">Browse all 142</a>
+    </div>
+    <ul class="hero-stats">
+      <li><b data-count="142">0</b><span>photographs</span></li>
+      <li><b data-count="10">0</b><span>chapters</span></li>
+      <li><b data-count="6">0</b><span>continents</span></li>
+    </ul>
+  </div>
+  <figure class="float-card fc1 tilt"><img src="img/t/p014.jpg" alt="Hunza River beside the Karakoram Highway" data-pre><figcaption>Hunza, Pakistan</figcaption></figure>
+  <figure class="float-card fc2 tilt"><img src="img/t/p006.jpg" alt="Matterhorn under clear sky" data-pre><figcaption>Matterhorn, Switzerland</figcaption></figure>
+  <figure class="float-card fc3 tilt"><img src="img/t/p021.jpg" alt="Orange fish over a coral head" data-pre><figcaption>Coral reef</figcaption></figure>
+  <div class="scroll-cue"><span></span></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+<!-- STATS -->
+<section class="band stats">
+  <div class="wrap">
+    <h2 class="sec-title reveal">The planet in numbers</h2>
+    <div class="stat-grid">
+      <div class="stat reveal"><b data-count="71">0</b><i>%</i><p>of Earth's surface is covered by ocean</p><div class="meter"><span style="--w:71%"></span></div></div>
+      <div class="stat reveal"><b data-count="8611">0</b><i>m</i><p>K2, Pakistan — the second-highest mountain on Earth</p><div class="meter"><span style="--w:97%"></span></div></div>
+      <div class="stat reveal"><b data-count="5.5" data-dec="1">0</b><i>M km²</i><p>Amazon rainforest, the largest tropical forest</p><div class="meter"><span style="--w:60%"></span></div></div>
+      <div class="stat reveal"><b data-count="9.2" data-dec="1">0</b><i>M km²</i><p>Sahara, the largest hot desert</p><div class="meter"><span style="--w:100%"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 PAKISTAN : pinned horizontal -->
+<section id="pakistan" class="hsec">
+  <div class="hpin">
+    <div class="hhead">
+      <div>
+        <p class="kicker">Chapter 1 · Gilgit-Baltistan &amp; Khyber Pakhtunkhwa · <span class="count" data-cat="pk"></span></p>
+        <h2 class="sec-title" data-split>The north of Pakistan</h2>
+        <p class="sub">The Karakoram, Himalaya and Hindu Kush meet here. Keep scrolling — the valley moves sideways.</p>
+      </div>
+      <div class="hbar"><span></span></div>
+    </div>
+    <div class="htrack" id="pkTrack"></div>
+  </div>
+</section>
+
+<!-- 2 ALPS -->
+<section id="alps" class="band alps">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="kicker">Chapter 2 · Switzerland · <span class="count" data-cat="alps"></span></p>
+      <h2 class="sec-title" data-split>Alpine silence</h2>
+      <p>The <b>Matterhorn</b> rises 4,478 m above Zermatt — a near-perfect pyramid carved by glaciers. Down the valley, <b>Lauterbrunnen</b> holds 72 waterfalls between sheer limestone walls, among them Staubbach Falls, dropping almost 300 m.</p>
+      <ul class="facts">
+        <li><b>4,478 m</b><span>Matterhorn summit</span></li>
+        <li><b>72</b><span>waterfalls in Lauterbrunnen</span></li>
+        <li><b>~300 m</b><span>Staubbach Falls drop</span></li>
+      </ul>
+    </div>
+    <div class="alps-media">
+      <div class="clip-reveal" data-open="006"><img src="img/p006.jpg" alt="Matterhorn under a clear blue sky" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3 class="mini-title">Matterhorn moods <small>hover or tap a panel</small></h3>
+    <div class="accordion" id="mhAcc"></div>
+    <h3 class="mini-title">The valley of 72 waterfalls</h3>
+    <div class="collage" id="lbCollage"></div>
+  </div>
+</section>
+
+<!-- 3 USA : tabbed showcase -->
+<section id="usa" class="band usa">
+  <div class="wrap">
+    <p class="kicker center">Chapter 3 · United States · <span class="count" data-cat="usa"></span></p>
+    <h2 class="sec-title center" data-split>Canyons, granite &amp; colour</h2>
+    <div class="tabs" role="tablist" id="usaTabs"></div>
+    <div class="showcase">
+      <figure class="sc-main tilt" id="scMain"><img id="scImg" alt=""><figcaption id="scCap"></figcaption><div class="glare"></div></figure>
+      <div class="sc-side">
+        <p id="scText" class="sc-text"></p>
+        <div class="sc-thumbs" id="scThumbs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 FOREST -->
+<section id="forest" class="forest">
+  <div class="forest-pin">
+    <img class="zoom-bg" src="img/p114.jpg" alt="Wall of pine trees in grey mist" decoding="async">
+    <div class="rays"></div>
+    <canvas id="fireflies"></canvas>
+    <svg class="birds" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+      <path id="flightPath" d="M-80,420 C200,180 420,520 640,260 S1000,120 1300,220" fill="none"/>
+    </svg>
+    <div class="forest-copy">
+      <p class="kicker light">Chapter 4 · Forests &amp; the Amazon · <span class="count" data-cat="forest"></span></p>
+      <h2 class="sec-title light" data-split>Breathe in the green</h2>
+      <p>Forests cover about a third of the land on Earth and shelter most of its land-dwelling species. Scroll to walk deeper.</p>
+    </div>
+  </div>
+</section>
+<section class="band forest-mosaic">
+  <div class="wrap split rev">
+    <div class="pcols" id="forestCols"></div>
+    <div class="copy sticky-copy">
+      <p class="kicker">The Amazon rainforest</p>
+      <h2 class="sec-title" data-split>Lungs of the planet</h2>
+      <p>Spanning about 5.5 million km² across nine countries, the Amazon holds an estimated 390 billion trees and around one in ten known species. Its river carries more water than any other on Earth.</p>
+      <div class="ring-stats">
+        <div class="ring" style="--p:60"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="rv" cx="60" cy="60" r="52"/></svg><b>60%</b><span>lies in Brazil</span></div>
+        <div class="ring" style="--p:10"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="rv" cx="60" cy="60" r="52"/></svg><b>10%</b><span>of known species</span></div>
+        <div class="ring" style="--p:9"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="rv" cx="60" cy="60" r="52"/></svg><b>9</b><span>countries share it</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 SAHARA -->
+<section id="sahara" class="sahara">
+  <img class="sah-bg" src="img/p005.jpg" alt="Sahara sand dunes under a blue sky" decoding="async">
+  <svg class="water-filter" aria-hidden="true"><filter id="heat"><feTurbulence id="heatTurb" type="turbulence" baseFrequency="0.02 0.06" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.5"/></filter></svg>
+  <canvas id="sand"></canvas>
+  <div class="sah-copy">
+    <p class="kicker light">Chapter 5 · North Africa · <span class="count" data-cat="sahara"></span></p>
+    <h2 class="sec-title light shimmer" data-split>The Sahara</h2>
+    <p>The largest hot desert on Earth: about 9.2 million km² — roughly the size of the United States. Some of its dunes stand taller than 180 m, and they move with the wind.</p>
+    <div class="sah-cards" id="sahCards"></div>
+  </div>
+  <svg class="dunes" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path id="d1" fill="#ffd89b" d="M0,160 C240,90 480,200 720,140 C960,80 1200,180 1440,120 L1440,260 L0,260 Z"/>
+    <path id="d2" fill="#ffb76b" d="M0,200 C200,150 420,230 700,190 C980,150 1180,230 1440,180 L1440,260 L0,260 Z"/>
+    <path id="d3" fill="#ffffff" d="M0,240 C300,210 600,255 900,230 C1150,210 1300,245 1440,232 L1440,260 L0,260 Z"/>
+  </svg>
+</section>
+
+<!-- 6 OCEAN : scrollytelling dive -->
+<section id="ocean" class="ocean">
+  <div class="ocean-sticky">
+    <canvas id="bubbles"></canvas>
+    <svg class="water-filter" aria-hidden="true"><filter id="liquid"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+    <div class="ocean-title">
+      <p class="kicker light">Chapter 6 · The seven seas · <span class="count" data-cat="ocean"></span></p>
+      <h2 class="sec-title light liquid">Dive into the deep</h2>
+      <div class="depth">
+        <span class="d-label">Depth</span>
+        <b id="depthVal">0</b><span class="d-unit">m</span>
+        <div class="d-gauge"><i id="depthBar"></i></div>
+        <span id="zoneName" class="d-zone">Surface</span>
+      </div>
+      <p class="zone-text" id="zoneText"></p>
+    </div>
+    <div class="zones" id="zones"></div>
+  </div>
+</section>
+
+<section class="band seas">
+  <div class="wrap">
+    <h2 class="sec-title center reveal">The seven seas, today</h2>
+    <p class="sub center reveal">Sailors once named seven seas; modern geographers count them like this.</p>
+    <div class="sea-grid" id="seaGrid"></div>
+  </div>
+</section>
+
+<!-- 7 WONDERS -->
+<section id="wonders" class="band wonders">
+  <div class="wrap">
+    <p class="kicker center">Chapter 7 · Voted in 2007 · <span class="count" data-cat="wonders"></span></p>
+    <h2 class="sec-title center" data-split>The New Seven Wonders</h2>
+    <p class="sub center">Drag, swipe, use the arrows or your keyboard. Tap the front card to open it.</p>
+    <div class="ring-stage" id="ringStage" tabindex="0" aria-label="Seven wonders carousel">
+      <div class="ring3d" id="ring3d"></div>
+    </div>
+    <div class="ring-ctrl">
+      <button class="round" id="rPrev" aria-label="Previous wonder">‹</button>
+      <div class="r-info"><div id="rName" class="r-name">Great Wall of China</div><p id="rText" class="r-text"></p></div>
+      <button class="round" id="rNext" aria-label="Next wonder">›</button>
+    </div>
+    <div class="w-strip" id="wStrip"></div>
+  </div>
+</section>
+
+<!-- 8 LAKES -->
+<section id="lakes" class="band lakes">
+  <div class="wrap">
+    <p class="kicker">Chapter 8 · Mirrors of the sky</p>
+    <h2 class="sec-title" data-split>The most beautiful lakes</h2>
+    <div class="filters" id="lakeFilters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="pk">Pakistan</button>
+      <button class="chip" data-f="eu">Europe</button>
+      <button class="chip" data-f="am">Americas</button>
+      <button class="chip" data-f="polar">Polar</button>
+    </div>
+    <div class="masonry" id="lakeGrid"></div>
+  </div>
+</section>
+
+<!-- AURORA -->
+<section class="aurora">
+  <img src="img/p062.jpg" alt="Northern lights over snowy peaks, Tromsø" decoding="async">
+  <canvas id="auroraFx"></canvas>
+  <div class="aur-copy">
+    <p class="kicker light">Interlude · <span class="count" data-cat="sky"></span></p>
+    <h2 class="sec-title light" data-split>Skies that dance</h2>
+    <p>Charged particles from the Sun collide with gases high in our atmosphere and glow green, pink and violet. The ribbons over this photo are drawn live, never the same twice.</p>
+  </div>
+  <div class="aur-insets">
+    <figure data-open="061"><img src="img/t/p061.jpg" alt="Aurora over a lake" loading="lazy"></figure>
+    <figure data-open="073"><img src="img/t/p073.jpg" alt="Aurora behind a forest" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- 9 ANIMALS -->
+<section id="animals" class="band animals">
+  <div class="wrap">
+    <p class="kicker">Chapter 9 · Wild lives · <span class="count" data-cat="animals"></span></p>
+    <h2 class="sec-title" data-split>Animals of our planet</h2>
+    <div class="filters" id="animalFilters">
+      <button class="chip on" data-g="all">All</button>
+      <button class="chip" data-g="cats">Big cats</button>
+      <button class="chip" data-g="giants">Giants</button>
+      <button class="chip" data-g="birds">Birds</button>
+      <button class="chip" data-g="small">Small &amp; furry</button>
+    </div>
+    <p class="sub">Each card cycles through its photos. Tap to flip for a fact; tap the heart to save.</p>
+    <div class="animal-grid" id="animalGrid"></div>
+  </div>
+</section>
+
+<!-- 10 COLLECTION : all 142 -->
+<section id="collection" class="band collection">
+  <div class="wrap">
+    <div class="col-head">
+      <div>
+        <p class="kicker">Chapter 10 · The full collection</p>
+        <h2 class="sec-title" data-split>All 142 photographs</h2>
+      </div>
+      <p class="col-count"><b id="colCount">142</b> shown</p>
+    </div>
+    <div class="filters" id="colFilters"></div>
+    <div class="col-grid" id="colGrid"></div>
+  </div>
+</section>
+
+<section class="band stack">
+  <div class="wrap">
+    <h2 class="sec-title center reveal">How this page moves</h2>
+    <p class="sub center reveal">Every technique below is running somewhere on this page.</p>
+    <div class="tech-cloud" id="tech"></div>
+  </div>
+</section>
+
+<section class="band join">
+  <div class="wrap join-card reveal">
+    <div>
+      <h2 class="sec-title">Get one wonder a week</h2>
+      <p>A photo, a place and a fact in your inbox. No spam.</p>
+    </div>
+    <form id="joinForm" novalidate>
+      <label for="email" class="sr">Email address</label>
+      <input id="email" type="email" placeholder="you@example.com" required>
+      <button class="btn dark" type="submit">Subscribe</button>
+      <p id="formMsg" class="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#hero" data-go><span>Earth<em>Wonders</em></span></a>
+      <p>Developed by <b>Syed Muhammad Tayyab</b> · Front-end only · HTML, CSS, JavaScript, Three.js, GSAP, Lenis, Anime.js</p>
+    </div>
+    <p class="credit-note">All 142 photographs are from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Open any photo and use “View on Unsplash” to see its photographer. One USA image is a reproduction of Albert Bierstadt’s painting <i>Gates of the Yosemite</i> (c. 1882), shared by the Smithsonian.</p>
+  </div>
+</footer>
+
+<!-- OVERLAYS -->
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
+  <figure>
+    <div class="lb-imgwrap"><img id="lbImg" alt=""></div>
+    <figcaption>
+      <span class="lb-no" id="lbNo"></span>
+      <h3 id="lbTitle"></h3>
+      <p class="lb-place" id="lbPlace"></p>
+      <p id="lbText"></p>
+      <div class="lb-actions">
+        <button class="fav" id="lbFav">♡ Save</button>
+        <a id="lbLink" class="lb-link" target="_blank" rel="noopener">View on Unsplash ↗</a>
+      </div>
+      <div class="lb-film" id="lbFilm"></div>
+    </figcaption>
+  </figure>
+  <button class="lb-nav lb-next" aria-label="Next">›</button>
+</div>
+<aside id="drawer" aria-hidden="true">
+  <div class="dr-head"><h3>Your favourites</h3><button class="lb-close" id="drClose" aria-label="Close favourites">×</button></div>
+  <ul id="favList"></ul>
+  <p class="dr-empty">Nothing saved yet. Tap a heart anywhere on the page.</p>
+</aside>
+<div id="toast" role="status"></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/MotionPathPlugin.min.js"></script>
+<script src="lib/Flip.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script src="lib/anime.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
